@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timestamp Microservice</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: #f8f9fa;
+      color: #222;
+      text-align: center;
+      padding: 2rem;
+    }
+    h1 {
+      color: #007acc;
+    }
+    input {
+      padding: 0.5rem;
+      margin-top: 1rem;
+      width: 220px;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      background: #007acc;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-left: 0.5rem;
+    }
+    pre {
+      background: #eee;
+      padding: 1rem;
+      border-radius: 5px;
+      text-align: left;
+      display: inline-block;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>⏱ Timestamp Microservice</h1>
+  <p>Masukkan tanggal (contoh: <b>2015-12-25</b> atau <b>1451001600000</b>)</p>
+
+  <input id="dateInput" type="text" placeholder="YYYY-MM-DD atau timestamp" />
+  <button id="checkBtn">Get Timestamp</button>
+
+  <pre id="result">{ hasil akan muncul di sini }</pre>
+
+  <script>
+    const input = document.getElementById("dateInput");
+    const btn = document.getElementById("checkBtn");
+    const result = document.getElementById("result");
+
+    btn.addEventListener("click", async () => {
+      const val = input.value.trim();
+      const url = val ? `/api/${val}` : `/api`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        result.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        result.textContent = "Terjadi kesalahan: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
